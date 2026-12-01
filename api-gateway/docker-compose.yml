@@ -1,0 +1,10 @@
+# El Gateway no tiene base de datos propia, asi que este compose solo levanta
+# el proceso del Gateway. Igual cumple la regla de independencia: se levanta,
+# se cae y se reinicia sin tocar a los otros 3 modulos (solo necesita que sus
+# URLs, definidas en .env, sean alcanzables).
+services:
+  api-gateway:
+    build: .
+    env_file: .env
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"

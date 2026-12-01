@@ -1,0 +1,48 @@
+{
+  "_descripcion": "Politica de cuerpos del data lake. Solo se guardan los campos permitidos de cada endpoint (METODO ruta, con {id} en lugar de los ids). Lo que no esta aqui se descarta. Los campos de 'nunca' no se guardan aunque alguien los agregue por error a 'permitidos'. Las rutas de 'sin_cuerpo' no guardan cuerpo en ningun caso.",
+  "nunca": [
+    "password", "newPassword", "currentPassword", "confirm", "token", "accessToken", "authorization", "secret",
+    "correo", "email", "documento", "idCard", "telefono", "phoneOrCell", "address", "emergencyContact",
+    "name", "lastName", "code", "username", "salary", "certificates", "reason"
+  ],
+  "sin_cuerpo": [
+    "/login$", "password", "/contact$", "/documents$", "/api/documents/", "/api/estudiantes/documentos/"
+  ],
+  "permitidos": {
+    "POST /api/inscripciones":                         ["studentId", "cursoId", "period"],
+    "POST /api/inscriptions":                          ["studentId", "cursoId", "period"],
+    "POST /api/mi/inscripciones":                      ["cursoId"],
+    "PUT /api/inscripciones/{id}":                     ["studentId", "cursoId", "period", "status"],
+    "PUT /api/inscriptions/{id}":                      ["studentId", "cursoId", "period", "status"],
+    "PATCH /api/inscripciones/{id}/status":            ["newStatus"],
+    "PATCH /api/inscriptions/{id}/status":             ["newStatus"],
+    "PATCH /api/docente/inscripciones/{id}/estado":    ["newStatus"],
+    "POST /api/inscripciones/{id}/grades":             ["type", "value"],
+    "POST /api/inscriptions/{id}/grades":              ["type", "value"],
+    "POST /api/docente/inscripciones/{id}/notas":      ["type", "value"],
+
+    "POST /api/materias":                              ["credits", "semester", "program"],
+    "PUT /api/materias/{id}":                          ["credits", "semester", "program"],
+    "POST /api/subjects":                              ["credits", "semester", "program"],
+    "PUT /api/subjects/{id}":                          ["credits", "semester", "program"],
+    "POST /api/materias/courses":                      ["period", "schedule", "capacity", "subjectId", "docentId"],
+    "PUT /api/materias/courses/{id}":                  ["period", "schedule", "capacity", "subjectId", "docentId"],
+    "POST /api/courses":                               ["period", "schedule", "capacity", "subjectId", "docentId"],
+    "PUT /api/courses/{id}":                           ["period", "schedule", "capacity", "subjectId", "docentId"],
+    "POST /api/materias/docents":                      ["typeContract"],
+    "PUT /api/materias/docents/{id}":                  ["typeContract"],
+    "POST /api/docents":                               ["typeContract"],
+    "PUT /api/docents/{id}":                           ["typeContract"],
+
+    "POST /api/estudiantes":                           ["programId", "entryYear"],
+    "PUT /api/estudiantes/{id}":                       ["programId", "entryYear"],
+    "POST /api/students":                              ["programId", "entryYear"],
+    "PUT /api/students/{id}":                          ["programId", "entryYear"],
+    "POST /api/estudiantes/programas":                 ["faculty", "totalSemesters"],
+    "PUT /api/estudiantes/programas/{id}":             ["faculty", "totalSemesters"],
+    "POST /api/programs":                              ["faculty", "totalSemesters"],
+    "PUT /api/programs/{id}":                          ["faculty", "totalSemesters"],
+
+    "POST /api/auth/users":                            ["role", "studentId", "docentId"]
+  }
+}

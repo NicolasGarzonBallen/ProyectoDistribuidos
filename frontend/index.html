@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Academico UPTC</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- config.js lo genera el contenedor al arrancar con la URL publica del Gateway (API_BASE_URL) -->
+  <script src="config.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Sistema Academico <small>UPTC · Sistemas Distribuidos</small></h1>
+    <div class="session" id="session" hidden>
+      <span id="who"></span>
+      <button id="logout" class="secondary small">Salir</button>
+    </div>
+  </header>
+  <nav id="nav" hidden></nav>
+
+  <div id="toast" hidden></div>
+
+  <main id="view"></main>
+
+  <!-- Formulario reutilizable para crear y editar cualquier recurso -->
+  <dialog id="dlg">
+    <form id="dlg-form" method="dialog">
+      <h2 id="dlg-title"></h2>
+      <div id="dlg-fields" class="form-grid"></div>
+      <p id="dlg-hint" class="muted"></p>
+      <div class="dlg-actions">
+        <button type="button" class="secondary" id="dlg-cancel">Cancelar</button>
+        <button type="submit" id="dlg-ok">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>Frontend &rarr; <code id="api-url"></code> (solo habla con el API Gateway)</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

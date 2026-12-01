@@ -1,0 +1,356 @@
+<title>Semestre 2026-1 simulado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna de lectura con las seis vistas como bandas; resumen arriba, hallazgos al final. */
+:root {
+  --bg: #F3F5F7; --surface: #FFFFFF; --ink: #16202A; --muted: #5A6875; --line: #D8DFE5; --grid: #E8EDF1;
+  --s1: #1D6FD6; --s2: #C2570C; --band: #EDF1F5; --warn-bg: #FFF1E6; --warn-ink: #8A3B06;
+  --h0: #EEF4FC; --h1: #C9DDF6; --h2: #93BBEC; --h3: #5591DD; --h4: #1D6FD6; --h5: #0F4590;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F151B; --surface: #161F27; --ink: #E4EBF1; --muted: #95A5B3; --line: #2A3743; --grid: #1F2A34;
+  --s1: #4C8FEA; --s2: #D97418; --band: #1A242E; --warn-bg: #3A2412; --warn-ink: #F6C08E;
+  --h0: #18222C; --h1: #1E3550; --h2: #23507E; --h3: #2F6DB3; --h4: #4C8FEA; --h5: #A8CBF7; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F151B; --surface: #161F27; --ink: #E4EBF1; --muted: #95A5B3; --line: #2A3743; --grid: #1F2A34;
+  --s1: #4C8FEA; --s2: #D97418; --band: #1A242E; --warn-bg: #3A2412; --warn-ink: #F6C08E;
+  --h0: #18222C; --h1: #1E3550; --h2: #23507E; --h3: #2F6DB3; --h4: #4C8FEA; --h5: #A8CBF7; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; }
+h2 { font-size: 1.35rem; }
+p { margin: 0; max-width: 72ch; }
+.eyebrow { font: 500 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.sim { display: inline-flex; gap: 8px; align-items: center; background: var(--warn-bg); color: var(--warn-ink);
+  font: 600 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 7px 11px; border-radius: 4px; }
+header { display: grid; gap: 12px; }
+.meta { font: .8rem/1.5 var(--mono); color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.kpi { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; }
+.kpi b { font: 600 1.6rem/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.kpi span { font-size: .8rem; color: var(--muted); }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.lede { color: var(--muted); font-size: .92rem; }
+.chart { width: 100%; overflow-x: auto; }
+svg { display: block; width: 100%; height: auto; font-family: var(--mono); }
+svg text { fill: var(--muted); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.two > * { min-width: 0; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(120px, 38%) 1fr auto; gap: 10px; align-items: center; font-size: .84rem; }
+.bar code { font: .78rem var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { height: 14px; background: var(--grid); border-radius: 0 4px 4px 0; }
+.bar .fill { height: 100%; background: var(--s1); border-radius: 0 4px 4px 0; }
+.bar .fill.s2 { background: var(--s2); }
+.bar .v { font: .8rem var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); min-width: 7ch; text-align: right; }
+.cmp { display: grid; gap: 14px; }
+.cmp .row { display: grid; gap: 4px; }
+.cmp .row > div:first-child { font-size: .85rem; }
+select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.heat { display: grid; grid-template-columns: 34px repeat(24, minmax(14px, 1fr)); gap: 2px; min-width: 560px; font: .7rem var(--mono); color: var(--muted); }
+.heat div.c { aspect-ratio: 1.6; border-radius: 2px; }
+.scale { display: flex; align-items: center; gap: 6px; font: .75rem var(--mono); color: var(--muted); }
+.scale i { width: 22px; height: 10px; border-radius: 2px; }
+.findings { display: grid; gap: 14px; counter-reset: f; }
+.finding { display: grid; grid-template-columns: 2.2rem 1fr; gap: 4px 12px; }
+.finding::before { counter-increment: f; content: counter(f); grid-row: span 2; font: 700 1.5rem/1 var(--display); color: var(--s2); }
+.finding h3 { font-size: 1.05rem; }
+.finding p { color: var(--ink); }
+.finding .rec { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: .84rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.n { font-variant-numeric: tabular-nums; text-align: right; font-family: var(--mono); }
+details summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font: .78rem/1.4 var(--mono); padding: 6px 9px; border-radius: 4px; z-index: 5; max-width: 260px; }
+.empty { color: var(--muted); font-style: italic; }
+@media (prefers-reduced-motion: no-preference) { .bar .fill { transition: width .4s ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="sim">Datos simulados · usuarios sintéticos</span>
+    <div class="eyebrow">Sistemas Distribuidos · UPTC Sogamoso · Grupo 4 · Data lake</div>
+    <h1 id="titulo">Un semestre en el data lake</h1>
+    <p class="lede" id="intro"></p>
+    <p class="meta" id="meta"></p>
+  </header>
+  <div class="kpis" id="kpis"></div>
+
+  <section aria-labelledby="v1">
+    <div class="head"><h2 id="v1">Tráfico del semestre</h2><div class="legend"><span><i style="background:var(--s1)"></i>Peticiones por día (Gateway)</span><span><i style="background:var(--s2)"></i>Picos (media + 2 desviaciones)</span></div></div>
+    <p class="lede">Cada barra es un día. Las franjas grises son las épocas del calendario académico.</p>
+    <div class="chart" id="trafico"></div>
+  </section>
+
+  <section aria-labelledby="v2">
+    <div class="head"><h2 id="v2">Pico de inscripción: la apertura</h2><div class="legend"><span><i style="background:var(--s1)"></i>Peticiones por minuto</span><span><i style="background:var(--s2)"></i>Intentos de inscripción por minuto</span></div></div>
+    <p class="lede" id="pico-lede"></p>
+    <div class="chart" id="apertura"></div>
+    <div class="two">
+      <div><h3 style="font-size:1rem;margin-bottom:6px">Minutos de mayor concurrencia</h3><div id="top-min"></div></div>
+      <div><h3 style="font-size:1rem;margin-bottom:6px">Carga por servicio (peticiones por minuto)</h3><div id="svc-pico"></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="v3">
+    <div class="head"><h2 id="v3">Mezcla de peticiones</h2>
+      <label>Época <select id="epoca"></select></label></div>
+    <p class="lede">Qué se pide más, por método y ruta del Gateway. Cambia con la época: en inscripción dominan cursos e inscribir; en parciales, PDFs y notas.</p>
+    <div class="bars" id="mezcla"></div>
+  </section>
+
+  <section aria-labelledby="v4">
+    <div class="head"><h2 id="v4">Calidad en los picos</h2><div class="legend"><span><i style="background:var(--s2)"></i>Minutos pico (top 1 % por carga)</span><span><i style="background:var(--s1)"></i>Resto del semestre</span></div></div>
+    <p class="lede" id="calidad-lede"></p>
+    <div class="two"><div class="cmp" id="calidad"></div><div class="cmp" id="calidad-ins"></div></div>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="v5">
+      <h2 id="v5">Embudo de estudiantes</h2>
+      <p class="lede">Usuarios distintos (por hash) que pasan de iniciar sesión a ver materias o cursos y a inscribirse.</p>
+      <div class="bars" id="embudo"></div>
+    </section>
+    <section aria-labelledby="v6">
+      <h2 id="v6">Patrón horario y semanal</h2>
+      <p class="lede">Peticiones por día de la semana y hora de Colombia (UTC-5) en todo el semestre.</p>
+      <div class="chart"><div class="heat" id="heat"></div></div>
+      <div class="scale" id="heat-scale"></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="v7">
+    <h2 id="v7">Hallazgos y recomendaciones</h2>
+    <div class="findings" id="hallazgos"></div>
+  </section>
+
+  <section aria-labelledby="v8">
+    <h2 id="v8">Supuestos de la simulación</h2>
+    <div id="supuestos"></div>
+    <details><summary>Épocas del calendario y mezcla declarada por época</summary><div id="epocas" style="margin-top:10px"></div></details>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = /*__DATOS__*/null;
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat("es-CO");
+const n = v => nf.format(Math.round(v || 0));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rows = k => (DATA[k] ? DATA[k].filas.map(r => Object.fromEntries(DATA[k].columnas.map((c, i) => [c, r[i]]))) : []);
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - 270); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.hidden = true; }
+const DIAS = ["", "lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const fecha = s => { const [y, m, d] = s.slice(0, 10).split("-"); return `${+d} ${MESES[+m - 1]}`; };
+const utcToCol = hhmm => { const [h, m] = hhmm.split(":").map(Number); return `${String((h + 19) % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`; };
+
+function render() {
+  if (!DATA) { document.querySelector(".wrap").insertAdjacentHTML("beforeend", "<p class='empty'>Sin datos: genere el artefacto con export_agregados.py.</p>"); return; }
+  const M = DATA.meta, lago = M.lago || {}, tot = M.totales_simulador || {}, rango = rows("rango")[0] || {};
+  const diario = rows("trafico_diario");
+  const epocas = M.epocas || [];
+  const epocaDe = f => { const md = f.slice(5, 10); const e = epocas.find(x => x[0] <= md && md <= x[1]); return e ? e[2] : "clases"; };
+
+  $("intro").textContent = `${n(M.parametros?.students)} estudiantes, 120 docentes y 3 administradores sintéticos durante ${M.parametros?.days} días, desde el ${fecha(M.parametros?.start || "2026-02-01")}. Las peticiones salen del simulador con los mismos campos que el middleware real, entran por collector.py y se consultan con DuckDB sobre los Parquet.`;
+  $("meta").innerHTML = `Fuente: ${esc(M.fuente)}<br>Rango: ${esc((rango.desde || "").slice(0, 16).replace("T", " "))} a ${esc((rango.hasta || "").slice(0, 16).replace("T", " "))} UTC · Generado: ${esc(M.generado)} · Semilla ${esc(M.parametros?.seed)}`;
+
+  const gwSvc = rows("servicios_pico");
+  const gw = gwSvc.find(s => s.servicio === "gateway") || {};
+  const top = rows("minutos_pico")[0] || {};
+  $("kpis").innerHTML = [
+    [n(diario.reduce((a, d) => a + d.peticiones, 0)), "peticiones al Gateway"],
+    [n(lago.filas), `filas en el lago (${lago.archivos} archivos Parquet)`],
+    [n(rango.usuarios), "usuarios distintos (hash)"],
+    [n(top.peticiones), `peticiones en el minuto pico (${top.minuto_utc ? fecha(top.minuto_utc) + " " + utcToCol(top.minuto_utc.slice(11)) : "-"} h Col.)`],
+    [`${(top.peticiones / (gw.promedio_por_minuto_activo || 1)).toFixed(0)}×`, "el pico frente al minuto activo promedio"],
+  ].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+
+  drawDaily(diario, epocas, epocaDe);
+  drawOpening(rows("apertura_por_minuto"));
+  $("top-min").innerHTML = `<table><thead><tr><th>Minuto (hora Col.)</th><th class="n">Peticiones</th><th class="n">Inscripción</th></tr></thead><tbody>${rows("minutos_pico").slice(0, 6).map(r =>
+    `<tr><td>${fecha(r.minuto_utc)} ${utcToCol(r.minuto_utc.slice(11))}</td><td class="n">${n(r.peticiones)}</td><td class="n">${n(r.inscripciones)}</td></tr>`).join("")}</tbody></table>`;
+  $("svc-pico").innerHTML = `<table><thead><tr><th>Servicio</th><th class="n">Máximo</th><th class="n">p99</th><th class="n">Promedio</th></tr></thead><tbody>${gwSvc.map(r =>
+    `<tr><td>${esc(r.servicio)}</td><td class="n">${n(r.max_por_minuto)}</td><td class="n">${n(r.p99_por_minuto)}</td><td class="n">${r.promedio_por_minuto_activo}</td></tr>`).join("")}</tbody></table>`;
+
+  // Mezcla con filtro por epoca
+  const sel = $("epoca");
+  const nombresEpoca = [...new Set(epocas.map(e => e[2]))];
+  sel.innerHTML = `<option value="">Todo el semestre</option>` + nombresEpoca.map(e => `<option>${esc(e)}</option>`).join("");
+  const drawMix = () => {
+    let list;
+    if (!sel.value) list = rows("mezcla").map(r => [`${r.metodo} ${r.ruta}`, r.peticiones]);
+    else list = Object.entries(DATA.mezcla_por_epoca[sel.value] || {}).map(([k, v]) => [k, v]).sort((a, b) => b[1] - a[1]).slice(0, 15);
+    const total = (sel.value ? Object.values(DATA.mezcla_por_epoca[sel.value] || {}).reduce((a, b) => a + b, 0) : rows("mezcla").reduce((a, r) => a + r.peticiones / (r.pct / 100), 0) / Math.max(1, rows("mezcla").length));
+    const max = Math.max(...list.map(x => x[1]), 1);
+    $("mezcla").innerHTML = list.slice(0, 15).map(([k, v]) => `<div class="bar"><code title="${esc(k)}">${esc(k)}</code>
+      <div class="track"><div class="fill" style="width:${(v / max * 100).toFixed(1)}%"></div></div><span class="v">${n(v)} · ${(v / total * 100).toFixed(1)}%</span></div>`).join("");
+  };
+  sel.onchange = drawMix;
+  drawMix();
+
+  // Calidad
+  const cal = rows("calidad"), pico = cal.find(r => r.periodo.startsWith("Minutos")) || {}, normal = cal.find(r => r.periodo.startsWith("Resto")) || {};
+  const ci = rows("calidad_inscripcion"), ip = ci.find(r => r.periodo.startsWith("Minutos")) || {}, inr = ci.find(r => r.periodo.startsWith("Resto")) || {};
+  $("calidad-lede").textContent = `Un minuto es pico si el Gateway recibe al menos ${n(pico.umbral_rpm)} peticiones (percentil 99 de los minutos con tráfico). A la izquierda todas las peticiones; a la derecha solo las inscripciones.`;
+  const cmp = (el, title, a, b, metrics) => {
+    $(el).innerHTML = `<h3 style="font-size:1rem">${esc(title)}</h3>` + metrics.map(([k, label, unit]) => {
+      const va = a[k] || 0, vb = b[k] || 0, mx = Math.max(va, vb, 0.0001);
+      return `<div class="row"><div>${esc(label)}</div>
+        <div class="bar" style="grid-template-columns:5.5rem 1fr auto"><span class="v" style="text-align:left">Pico</span><div class="track"><div class="fill s2" style="width:${va / mx * 100}%"></div></div><span class="v">${va}${unit}</span></div>
+        <div class="bar" style="grid-template-columns:5.5rem 1fr auto"><span class="v" style="text-align:left">Normal</span><div class="track"><div class="fill" style="width:${vb / mx * 100}%"></div></div><span class="v">${vb}${unit}</span></div></div>`;
+    }).join("");
+  };
+  cmp("calidad", "Todas las peticiones", pico, normal, [["p50_ms", "Latencia p50", " ms"], ["p95_ms", "Latencia p95", " ms"], ["pct_409", "Respuestas 409", " %"], ["pct_5xx", "Errores 5xx", " %"]]);
+  cmp("calidad-ins", "Inscripciones", ip, inr, [["p50_ms", "Latencia p50", " ms"], ["p95_ms", "Latencia p95", " ms"], ["pct_409", "409 (cupo agotado o ya inscrito)", " %"], ["pct_5xx", "Errores 5xx", " %"]]);
+
+  // Embudo
+  const emb = rows("embudo"), e0 = emb[0]?.usuarios || 1;
+  $("embudo").innerHTML = emb.map((r, i) => `<div class="bar" style="grid-template-columns:minmax(150px,45%) 1fr auto"><span>${esc(r.paso.slice(3))}</span>
+    <div class="track"><div class="fill" style="width:${r.usuarios / e0 * 100}%"></div></div>
+    <span class="v">${n(r.usuarios)}${i ? ` · ${(r.usuarios / emb[i - 1].usuarios * 100).toFixed(1)}%` : ""}</span></div>`).join("") +
+    `<p class="lede" style="margin-top:8px">El porcentaje compara con el paso anterior.</p>`;
+
+  drawHeat(rows("mapa_calor"));
+  findings({ diario, epocaDe, gw, top, gwSvc, pico, normal, ip, inr, emb, cache: rows("cache_catalogo")[0] || {}, errores: rows("errores"), tot, lago });
+
+  $("supuestos").innerHTML = `<table><thead><tr><th>Supuesto</th><th>Valor y razón</th></tr></thead><tbody>${Object.entries(M.supuestos || {}).map(([k, v]) =>
+    `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`;
+  $("epocas").innerHTML = `<table><thead><tr><th>Desde</th><th>Hasta</th><th>Época</th><th class="n">Sesiones/estudiante/día hábil</th><th>Mezcla</th></tr></thead><tbody>${epocas.map(e =>
+    `<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td class="n">${e[3]}</td><td>${esc(Object.entries(M.mezclas[e[4]] || {}).map(([k, v]) => k + " " + v + "%").join(", "))}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function drawDaily(d, epocas, epocaDe) {
+  const W = 1060, H = 280, L = 54, R = 12, T = 26, B = 34, w = (W - L - R) / d.length;
+  const max = Math.max(...d.map(x => x.peticiones)), ymax = Math.ceil(max / 10000) * 10000 || max;
+  const mean = d.reduce((a, x) => a + x.peticiones, 0) / d.length;
+  const sd = Math.sqrt(d.reduce((a, x) => a + (x.peticiones - mean) ** 2, 0) / d.length);
+  const y = v => T + (H - T - B) * (1 - v / ymax);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peticiones por día durante el semestre">`;
+  // bandas de epocas
+  let i0 = 0;
+  for (let i = 1; i <= d.length; i++) {
+    if (i === d.length || epocaDe(d[i].fecha) !== epocaDe(d[i0].fecha)) {
+      const name = epocaDe(d[i0].fecha), x0 = L + i0 * w, bw = (i - i0) * w;
+      if (["inscripcion", "parciales1", "parciales2", "finales", "semana_santa", "vacaciones"].includes(name)) {
+        s += `<rect x="${x0}" y="${T - 14}" width="${bw}" height="${H - T - B + 14}" fill="var(--band)"/>`;
+        if (bw > 26) s += `<text x="${x0 + 3}" y="${T - 4}">${name.replace("_", " ").replace(/(\d)$/, " $1")}</text>`;
+      }
+      i0 = i;
+    }
+  }
+  for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${n(v)}</text>`; }
+  d.forEach((x, i) => {
+    const peak = x.peticiones > mean + 2 * sd;
+    s += `<rect class="hit" data-i="${i}" x="${L + i * w + 0.5}" y="${y(x.peticiones)}" width="${Math.max(1, w - 1)}" height="${H - B - y(x.peticiones)}" rx="1" fill="${peak ? "var(--s2)" : "var(--s1)"}"/>`;
+  });
+  const peaks = d.map((x, i) => [x, i]).filter(([x]) => x.peticiones > mean + 2 * sd).sort((a, b) => b[0].peticiones - a[0].peticiones).slice(0, 1);
+  peaks.forEach(([x, i]) => { s += `<text x="${L + i * w + w + 4}" y="${y(x.peticiones) + 10}" style="fill:var(--ink)">${fecha(x.fecha)} · ${n(x.peticiones)}</text>`; });
+  d.forEach((x, i) => { if (x.fecha.slice(8, 10) === "01") s += `<text x="${L + i * w}" y="${H - 12}">${MESES[+x.fecha.slice(5, 7) - 1]}</text>`; });
+  s += `<rect id="hov" x="0" y="${T}" width="${w}" height="${H - T - B}" fill="var(--ink)" opacity="0"/></svg>`;
+  $("trafico").innerHTML = s;
+  const svg = $("trafico").querySelector("svg");
+  svg.addEventListener("mousemove", e => {
+    const p = svg.getBoundingClientRect(), i = Math.floor(((e.clientX - p.left) / p.width * W - L) / w);
+    if (i < 0 || i >= d.length) return hideTip();
+    const x = d[i];
+    showTip(e, `${fecha(x.fecha)} (${DIAS[(new Date(x.fecha + "T12:00:00Z").getUTCDay() || 7)]}) · ${epocaDe(x.fecha)}<br>${n(x.peticiones)} peticiones · ${n(x.usuarios)} usuarios<br>${n(x.inscripciones_creadas)} inscripciones creadas · 5xx ${x.pct_5xx}%`);
+  });
+  svg.addEventListener("mouseleave", hideTip);
+}
+
+function drawOpening(m) {
+  if (!m.length) { $("apertura").innerHTML = "<p class='empty'>Sin datos del día de apertura.</p>"; return; }
+  const W = 1060, H = 260, L = 54, R = 12, T = 14, B = 30, w = (W - L - R) / (m.length - 1 || 1);
+  const ymax = Math.ceil(Math.max(...m.map(x => x.peticiones)) / 200) * 200;
+  const y = v => T + (H - T - B) * (1 - v / ymax), x = i => L + i * w;
+  const path = k => m.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join("");
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peticiones por minuto el día de apertura de inscripciones">`;
+  for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${n(v)}</text>`; }
+  s += `<path d="${path("peticiones")}L${x(m.length - 1)},${y(0)}L${L},${y(0)}Z" fill="var(--s1)" opacity=".14"/>`;
+  s += `<path d="${path("peticiones")}" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="${path("inscripciones")}" fill="none" stroke="var(--s2)" stroke-width="2"/>`;
+  m.forEach((r, i) => { if (r.minuto_utc.endsWith(":00")) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${utcToCol(r.minuto_utc)}</text>`; });
+  const first = m.findIndex(r => r.cupo_agotado > 0);
+  if (first >= 0) s += `<line x1="${x(first)}" x2="${x(first)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x(first) - 5}" y="${H - B - 8}" text-anchor="end" style="fill:var(--ink)">primer 409 CupoAgotado · ${utcToCol(m[first].minuto_utc)}</text>`;
+  const pk = m.reduce((a, r, i) => r.peticiones > m[a].peticiones ? i : a, 0);
+  s += `<circle cx="${x(pk)}" cy="${y(m[pk].peticiones)}" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="${x(pk) + 8}" y="${y(m[pk].peticiones) + 4}" style="fill:var(--ink)">${n(m[pk].peticiones)}/min</text>`;
+  s += `<line id="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" opacity="0"/></svg>`;
+  $("apertura").innerHTML = s;
+  const svg = $("apertura").querySelector("svg"), cross = svg.querySelector("#cross");
+  svg.addEventListener("mousemove", e => {
+    const p = svg.getBoundingClientRect(), i = Math.round(((e.clientX - p.left) / p.width * W - L) / w);
+    if (i < 0 || i >= m.length) { cross.setAttribute("opacity", 0); return hideTip(); }
+    const r = m[i]; cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", .6);
+    showTip(e, `${utcToCol(r.minuto_utc)} h Col. (${r.minuto_utc} UTC)<br>${n(r.peticiones)} peticiones · ${n(r.inscripciones)} inscripción<br>${n(r.cupo_agotado)} cupo agotado · ${n(r.errores_5xx)} 5xx · p95 ${n(r.p95_ms)} ms`);
+  });
+  svg.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); hideTip(); });
+  const avg = m.reduce((a, r) => a + r.peticiones, 0) / m.length;
+  $("pico-lede").textContent = `Lunes 2 de febrero, de 07:00 a 11:59 hora de Colombia. La ventana abre a las 08:00: en pocos minutos llega a ${n(m[pk].peticiones)} peticiones por minuto, ${(m[pk].peticiones / avg).toFixed(1)} veces el promedio de esas cinco horas (${n(avg)}).`;
+}
+
+function drawHeat(h) {
+  const max = Math.max(...h.map(r => r.peticiones), 1);
+  const ramp = ["--h0", "--h1", "--h2", "--h3", "--h4", "--h5"];
+  const get = (d, hr) => (h.find(r => r.dia_semana === d && r.hora_colombia === hr) || {}).peticiones || 0;
+  let s = `<div></div>` + Array.from({ length: 24 }, (_, i) => `<div style="text-align:center">${i % 3 ? "" : i}</div>`).join("");
+  for (let d = 1; d <= 7; d++) {
+    s += `<div>${DIAS[d]}</div>`;
+    for (let hr = 0; hr < 24; hr++) {
+      const v = get(d, hr), k = v === 0 ? 0 : Math.min(5, 1 + Math.floor(Math.sqrt(v / max) * 5));
+      s += `<div class="c" data-t="${DIAS[d]} ${hr}:00–${hr}:59 · ${n(v)} peticiones" style="background:var(${ramp[k]})"></div>`;
+    }
+  }
+  $("heat").innerHTML = s;
+  $("heat").querySelectorAll(".c").forEach(c => { c.onmousemove = e => showTip(e, esc(c.dataset.t)); c.onmouseleave = hideTip; });
+  $("heat-scale").innerHTML = "menos " + ramp.map(r => `<i style="background:var(${r})"></i>`).join("") + " más (escala de raíz cuadrada)";
+}
+
+function findings(x) {
+  const { diario, epocaDe, gw, top, gwSvc, pico, normal, ip, inr, emb, cache, errores, tot } = x;
+  const avgDia = e => { const ds = diario.filter(d => epocaDe(d.fecha) === e); return ds.reduce((a, d) => a + d.peticiones, 0) / Math.max(1, ds.length); };
+  const ins = gwSvc.find(s => s.servicio === "inscripciones") || {};
+  const capRep = 380;   // supuesto del simulador: peticiones por minuto que soporta una replica de Inscripciones
+  const replicas = Math.ceil((ins.max_por_minuto || 0) / capRep);
+  const cupo = errores.filter(r => r.motivo === "CupoAgotado").reduce((a, r) => a + r.peticiones, 0);
+  const ya = errores.filter(r => r.motivo === "YaInscrito").reduce((a, r) => a + r.peticiones, 0);
+  const f503 = errores.filter(r => r.codigo >= 500).reduce((a, r) => a + r.peticiones, 0);
+  const vac = avgDia("vacaciones"), insc = avgDia("inscripcion"), clases = avgDia("clases");
+  const conv = emb.length === 3 ? (emb[2].usuarios / emb[0].usuarios * 100).toFixed(1) : "-";
+  const items = [
+    ["La apertura concentra la carga del semestre",
+     `El minuto pico (${fecha(top.minuto_utc || "")}, ${utcToCol((top.minuto_utc || "00:00").slice(11))} h) tuvo ${n(top.peticiones)} peticiones al Gateway, ${(top.peticiones / (gw.promedio_por_minuto_activo || 1)).toFixed(0)} veces el minuto activo promedio (${gw.promedio_por_minuto_activo}). Un día de inscripción promedia ${n(insc)} peticiones; uno de clases, ${n(clases)}.`,
+     `Inscripciones llegó a ${n(ins.max_por_minuto)} peticiones por minuto. Con ${capRep} por réplica (supuesto del modelo) necesita ${replicas} réplicas en la apertura: subir max-scale de inscription-service a ${replicas} y min-scale a ${Math.max(2, Math.ceil(replicas / 2))} desde una hora antes, y volver a 0–1 al cerrar la ventana.`],
+    ["En el pico la latencia se dispara y aparecen 5xx",
+     `En los minutos pico la latencia p95 de todas las peticiones pasa de ${n(normal.p95_ms)} ms a ${n(pico.p95_ms)} ms, y la de inscribir de ${n(inr.p95_ms)} ms a ${n(ip.p95_ms)} ms. Los 5xx suben a ${pico.pct_5xx}% (${n(f503)} en el semestre); fuera del pico son ${normal.pct_5xx}%.`,
+     `Los 503 nunca tomaron cupo (la validación va antes del UPDATE atómico), así que el cliente puede reintentar con la misma Idempotency-Key. Además de réplicas, conviene una cola o un límite de tasa por usuario en el Gateway durante la apertura para no saturar la base.`],
+    ["Los cupos populares se agotan en minutos",
+     `Hubo ${n(cupo)} respuestas 409 CupoAgotado y ${n(ya)} 409 YaInscrito. En los minutos pico el ${ip.pct_409}% de los intentos de inscripción terminó en 409, frente al ${inr.pct_409}% el resto del semestre.`,
+     `El cupo atómico funciona (nunca se sobrevende), pero la experiencia es mala: abrir por turnos según semestre o promedio aplanaría el pico, y una lista de espera evitaría reintentos en bucle. En el semestre se crearon ${n(tot.inscripciones_creadas)} inscripciones (contando las que luego se cancelaron) para ${n(tot.cupos_totales)} cupos: conviene abrir grupos adicionales de los cursos más pedidos.`],
+    ["El catálogo casi no cambia: la caché rinde",
+     `El ${cache.hit_ratio}% de las ${n(cache.lecturas_catalogo)} lecturas del catálogo se sirvieron desde Redis, con hasta ${n(cache.max_lecturas_por_minuto)} lecturas por minuto en el pico.`,
+     `El TTL de 60 s es suficiente: cada clave falla como mucho una vez por minuto aunque lleguen cientos de lecturas. En la semana de inscripción, cuando el catálogo no se edita, podría subirse a 300 s sin riesgo, porque la invalidación por versión (B3) ya garantiza que un cambio se ve de inmediato.`],
+    ["La mayor parte del semestre el sistema está casi vacío",
+     `En vacaciones el promedio es ${n(vac)} peticiones por día, ${(insc / Math.max(vac, 1)).toFixed(0)} veces menos que en inscripción. ${conv}% de los estudiantes que inician sesión terminan inscritos.`,
+     `Costos: mantener min-scale 0 en Code Engine fuera de las ventanas críticas, y dimensionar MySQL y Redis para el pico solo durante la inscripción. El plan más pequeño de MySQL alcanza para el volumen del semestre; lo que limita es la concurrencia de un minuto, no el tamaño de los datos.`],
+  ];
+  $("hallazgos").innerHTML = items.map(([t, p, r]) => `<div class="finding"><h3>${esc(t)}</h3><div style="display:grid;gap:6px"><p>${esc(p)}</p><p class="rec"><strong>Recomendación:</strong> ${esc(r)}</p></div></div>`).join("");
+}
+
+try { render(); } catch (e) { document.querySelector(".wrap").insertAdjacentHTML("beforeend", `<p class="empty">No se pudo dibujar: ${esc(e.message)}</p>`); }
+</script>

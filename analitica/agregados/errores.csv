@@ -1,0 +1,7 @@
+motivo,codigo,peticiones
+CupoAgotado,409,28170
+CredencialesInvalidas,401,7581
+RolSinPermiso,403,4650
+TokenVencido,401,4597
+YaInscrito,409,1037
+EstudiantesNoDisponible,503,704

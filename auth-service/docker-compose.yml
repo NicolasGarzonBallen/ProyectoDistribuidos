@@ -1,0 +1,33 @@
+# docker-compose propio de auth-service (regla de independencia: se levanta solo).
+# Para levantar el sistema completo usar deploy/docker-compose.yml.
+services:
+  auth-db:
+    image: mysql:8.4
+    environment:
+      - MYSQL_DATABASE=${DB_NAME}
+      - MYSQL_USER=${DB_USER}
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+      - MYSQL_RANDOM_ROOT_PASSWORD=yes
+    ports:
+      - "${DB_PORT}:3306"
+    volumes:
+      - auth_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  auth-service:
+    build: .
+    env_file: .env
+    environment:
+      - DB_HOST=auth-db
+      - DB_PORT=3306
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    depends_on:
+      auth-db:
+        condition: service_healthy
+
+volumes:
+  auth_db_data:

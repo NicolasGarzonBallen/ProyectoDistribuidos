@@ -1,0 +1,24 @@
+-- Inicializacion de IBM Cloud Databases for MySQL: 1 instancia, 4 bases independientes,
+-- 1 usuario por modulo con permisos SOLO sobre su base (sin foreign keys entre modulos).
+-- 1) Copiar a init-db.local.sql (ignorado por git) y cambiar las 4 contrasenas.
+-- 2) Ejecutar con el usuario admin de la instancia (ver DESPLIEGUE_IBM_CLOUD.md, paso 5).
+
+CREATE DATABASE IF NOT EXISTS students_db;
+CREATE DATABASE IF NOT EXISTS subjects_db;
+CREATE DATABASE IF NOT EXISTS inscriptions_db;
+CREATE DATABASE IF NOT EXISTS auth_db;
+
+CREATE USER IF NOT EXISTS 'students_user'@'%'     IDENTIFIED BY 'CAMBIAR_students';
+CREATE USER IF NOT EXISTS 'subjects_user'@'%'     IDENTIFIED BY 'CAMBIAR_subjects';
+CREATE USER IF NOT EXISTS 'inscriptions_user'@'%' IDENTIFIED BY 'CAMBIAR_inscriptions';
+CREATE USER IF NOT EXISTS 'auth_user'@'%'         IDENTIFIED BY 'CAMBIAR_auth';
+
+GRANT ALL PRIVILEGES ON students_db.*     TO 'students_user'@'%';
+GRANT ALL PRIVILEGES ON subjects_db.*     TO 'subjects_user'@'%';
+GRANT ALL PRIVILEGES ON inscriptions_db.* TO 'inscriptions_user'@'%';
+GRANT ALL PRIVILEGES ON auth_db.*         TO 'auth_user'@'%';
+FLUSH PRIVILEGES;
+
+-- Evidencia para la entrega:
+SHOW DATABASES;
+SELECT user, host FROM mysql.user WHERE user LIKE '%\_user';

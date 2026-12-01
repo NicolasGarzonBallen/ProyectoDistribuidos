@@ -1,0 +1,48 @@
+# ---- Secretos: NUNCA a git (condicion no negociable del laboratorio) ----
+.env
+.env.*
+!.env.example
+*.local.*
+deploy/ibm/*.env
+registry-key.json
+redis-key.json
+IBM cloud Datos.txt
+*Datos*.txt
+
+# Documento de entrega: lleva las contrasenas de los usuarios de prueba (va a Drive, no a git)
+lab4_grupo4_ibm.md
+lab4_grupo4_ibm.pdf
+evidencias/
+
+# ---- Compilados y dependencias ----
+target/
+node_modules/
+*.class
+*.jar
+
+# ---- IDE / SO ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Material de apoyo local (no va al repositorio)
+generar-pdf.ps1
+deploy/scripts/md-a-html.mjs
+GUIA_PROYECTO_FINAL.md
+ENTREGA_PROYECTO_FINAL.md
+proyecto_final_*.pdf
+2022*.pdf
+
+# Plantilla de documentacion final (al llenarla lleva URLs y claves de prueba)
+PLANTILLA_DOCUMENTACION_FINAL*.docx
+proyecto_final_*.docx
+
+# Data lake: datos locales (el semestre simulado pesa decenas de MB y se regenera con la semilla); nunca el RAW
+datalake_sim/
+datalake/practica/
+datalake/datalake/
+**/raw/
+__pycache__/
+*.pyc

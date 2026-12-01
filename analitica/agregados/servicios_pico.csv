@@ -1,0 +1,6 @@
+servicio,max_por_minuto,promedio_por_minuto_activo,p99_por_minuto
+materias,3521,16.9,111
+gateway,2425,10.2,49
+inscripciones,1126,7.4,41
+estudiantes,876,5.9,42
+auth,383,2.2,8
